@@ -23,9 +23,10 @@ export default function Cv() {
 
 		if (x) {
 			getXML(x)
-				.then(response => {
-					setXMLData(response);
-				},
+				.then(
+					response => {
+						setXMLData(response);
+					},
 					response => {
 						console.log("case reject")
 						console.log(response)

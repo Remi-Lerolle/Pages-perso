@@ -4,6 +4,7 @@ import { Accordion, Card } from "react-bootstrap";
 import { useAccordionButton } from 'react-bootstrap/AccordionButton';
 import hexagone from '../../IMG/hexagone.svg';
 import TextBody from "./TextBody";
+import CvList from "./CvList";
 
 function CvSection(props) {
 	const section = props.section;
@@ -13,6 +14,7 @@ function CvSection(props) {
 	const titleReminder = title.substring(1);
 	const history = section.querySelector("itemizedlist[role='history']");
 	const paras = section.querySelectorAll("simpara");
+	const lists = section.querySelectorAll("itemizedList");
 
 	return (
 		<Accordion.Item eventKey={id} key={id} className="cvSection">
@@ -29,6 +31,9 @@ function CvSection(props) {
 				history
 					? <HistoryList history={history} sectionId={id} />
 					: <TextBody listOfParas={paras} title={title} id={id} />
+			}
+			{
+				lists && lists.map( list => <CvList list={list} />)
 			}
 		</Accordion.Item>
 	)
