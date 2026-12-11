@@ -1,7 +1,7 @@
-{/*
+/*
 	project should have a set of colors
 	for backgrounds...
-*/}
+*/
 interface ProjectDataProps {
 	title: string,
 	imgUrl: any,

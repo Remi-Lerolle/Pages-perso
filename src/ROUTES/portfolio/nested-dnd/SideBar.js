@@ -11,8 +11,8 @@ export function SideBar() {
 			{
 				Object.keys(ItemTypes)
 					.map(itemKey => {
-						if (itemKey == "SIMPLEWIDGET"
-							|| itemKey == "GROUPWIDGET") {
+						if (itemKey === "SIMPLEWIDGET"
+							|| itemKey === "GROUPWIDGET") {
 							return (
 								<WidgetToDrag
 									index={null}
@@ -21,6 +21,7 @@ export function SideBar() {
 								/>
 							)
 						}
+						return <></>
 					})
 			}
 		</div>

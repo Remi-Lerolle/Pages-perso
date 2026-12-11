@@ -35,7 +35,3 @@ export const StudioXSLDataClass = new ProjectDataClass(
 		]
 	}
 )
-
-function Dummy() {
-	return <div>dummy</div>
-}

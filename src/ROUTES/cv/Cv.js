@@ -39,8 +39,12 @@ export default function Cv() {
 			{xmlData
 				? <CvArticle xmlResponse={xmlData} />
 				: null}
-			<a href={lang === "fr" ? CVPDFfr : CVPDFen} target='_blank'>
-				<Button >PDF</Button>
+			<a 
+					href={lang === "fr" ? CVPDFfr : CVPDFen} 
+					target='_blank' 
+					rel="noreferrer"
+			>
+				<Button>PDF</Button>
 			</a>
 		</Container>
 	)

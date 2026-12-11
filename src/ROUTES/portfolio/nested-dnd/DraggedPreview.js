@@ -15,7 +15,7 @@ export const DraggedPreview = () => {
 
 	const thisWidget = listOfWidgets[preview.item.pos]
 
-	const { itemType, item, style, ref } = preview;
+	const { _, __, style, ref } = preview;
 	let computedClassName = "widgetToDrag"
 
 	if (preview.itemType === "GROUPWIDGET" || preview.itemType === "GROUPDROPPED") {
