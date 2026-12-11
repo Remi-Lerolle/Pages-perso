@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-
+/** @type {ReturnType<typeof import('@reduxjs/toolkit').createSlice>} */
 export const widgetSlice = createSlice({
 	name: "listOfWidgets",
 	initialState: {
