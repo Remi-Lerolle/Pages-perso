@@ -8,7 +8,7 @@
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
     "module": "ESnext",
-    "target": "es2020",
+    "target": "es2022",
     "types": [],
     // For nodejs:
     "lib": [ "DOM", "DOM.Iterable", "ESnext"],
@@ -41,8 +41,6 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-		"esModuleInterop": true,
-		"allowSyntheticDefaultImports": true,
 		"forceConsistentCasingInFileNames": true,
 		"moduleResolution": "bundler",
 		"noEmit": true,
