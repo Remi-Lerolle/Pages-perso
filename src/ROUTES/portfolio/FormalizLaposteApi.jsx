@@ -1,12 +1,12 @@
 import React, { useContext } from "react";
 
-import { LangContext } from '../../App.js';
+import { LangContext } from '../../App.jsx';
 
 import diagramSequenceLaposteAPI from '../../IMG/DIAGRAM-SEQUENCE-LAPOSTE_API.png';
 import pictoEnvelopeBlue from '../../IMG/picto-envelope-blue.jpg';
 import pictoEnvelopeGreen from '../../IMG/picto-envelope-green.jpg';
 
-import i18n from '../../Translation/i18n';
+import i18n from '../../Translation/i18n.js';
 
 export function FormalizLaposteApi(props) {
 

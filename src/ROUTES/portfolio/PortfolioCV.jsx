@@ -1,6 +1,6 @@
 import { React } from 'react';
-import { ProjectDataClass, SectionProjectDataClass } from "../../Classes/ProjectDataClass.tsx"
-import { Project } from './Project.js';
+import { ProjectDataClass, SectionProjectDataClass } from "../../Classes/ProjectDataClass"
+import { Project } from './Project';
 import Logo_Portfolio from "../../IMG/Logo_Portfolio.png"
 
 export default function PortfolioCV() {

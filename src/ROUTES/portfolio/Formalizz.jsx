@@ -1,15 +1,15 @@
 import React, { useContext } from 'react';
 
-import { ProjectDataClass, SectionProjectDataClass } from "../../Classes/ProjectDataClass.tsx"
-import { Project } from './Project';
+import { ProjectDataClass, SectionProjectDataClass } from "../../Classes/ProjectDataClass.js"
+import { Project } from './Project.jsx';
 import LogoRPDrancy from "../../IMG/Logo_Captain-Pare-Brise.png"
 import FormalizzFrontImg from "../../IMG/Formalizz-front.jpg"
 import FormalizzSQLtImg from "../../IMG/formalizqvsuadmi.svg"
-import { FormalizzApiWrapper } from './Formalizz_api_wrapper.js';
+import { FormalizzApiWrapper } from './Formalizz_api_wrapper.jsx';
 
 
-import i18n from '../../Translation/i18n';
-import { LangContext } from '../../App.js';
+import i18n from '../../Translation/i18n.js';
+import { LangContext } from '../../App.jsx';
 
 export function Formalizz(data) {
 

@@ -3,7 +3,7 @@ import XMLdataFr from "../../XMLDATA/cv-rl-fr.xml";
 import XMLdataEn from "../../XMLDATA/cv-rl-en.xml";
 import { Container, Button } from 'react-bootstrap';
 import CvArticle from './CvArticle';
-import { LangContext } from '../../App.js'
+import { LangContext } from '../../App.jsx'
 import i18n from '../../Translation/i18n.js';
 import CVPDFfr from "../../IMG/cv_Remi_Lerolle-fr.pdf"
 import CVPDFen from "../../IMG/cv_Remi_Lerolle-en.pdf"

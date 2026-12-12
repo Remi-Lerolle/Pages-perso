@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { Badge, Button, Card, Col, Container, Image } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import i18n from '../../Translation/i18n';
-import { LangContext } from '../../App.js'
+import { LangContext } from '../../App.jsx'
 import "./project.css"
 
 export function Project({ data }) {

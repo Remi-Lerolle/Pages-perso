@@ -1,8 +1,8 @@
 import { React } from 'react';
-import { ProjectDataClass, SectionProjectDataClass } from "../../Classes/ProjectDataClass.tsx"
-import { Project } from './Project.js';
+import { ProjectDataClass, SectionProjectDataClass } from "../../Classes/ProjectDataClass"
+import { Project } from './Project';
 import xmlIcon from "../../IMG/xml-icon.png"
-import { NestedDnd } from './nested-dnd/NestedDnd.js';
+import { NestedDnd } from './nested-dnd/NestedDnd';
 
 export default function StudioXSL() {
 	return (
