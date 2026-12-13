@@ -12,18 +12,20 @@ import { Formalizz } from './ROUTES/portfolio/Formalizz';
 import PortfolioCV from './ROUTES/portfolio/PortfolioCV';
 import StudioXSL from './ROUTES/portfolio/StudioXSL';
 
-export const LangContext = createContext(null);
+export type LangContextType = 'fr' | 'en';
+
+export const LangContext = createContext<LangContextType>('fr');
 
 function App() {
 
 	const location = useLocation();
 
-	const [lang, setLangState] = useState("fr");
+	const [lang, setLangState] = useState<LangContextType>("fr");
 	i18n.changeLanguage(lang);
 
 	const [expanded, setExpanded] = useState(false);
 
-	function handleClickLang(langValue) {
+	function handleClickLang(langValue: LangContextType) {
 		document.documentElement.lang = langValue;
 		setLangState(langValue);
 	}

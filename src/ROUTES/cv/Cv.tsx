@@ -9,7 +9,7 @@ import i18n from '../../Translation/i18n.js';
 import CVPDFfr from "../../IMG/cv_Remi_Lerolle-fr.pdf"
 import CVPDFen from "../../IMG/cv_Remi_Lerolle-en.pdf"
 
-function parseXmlFromString ( xmlString ){
+function parseXmlFromString ( xmlString: string ){
 
 	const doc = new DOMParser().parseFromString( xmlString, 'application/xml' );
 	const parserError = doc.querySelector('parsererror');
@@ -24,20 +24,18 @@ function parseXmlFromString ( xmlString ){
 export default function Cv() {
 
 	const lang = useContext(LangContext);
-	const [xmlData, setXMLData] = useState(null)
+	const [xmlData, setXMLData] = useState<HTMLElement>(lang === "fr" ? XMLdataFr : XMLdataEn)
 
 	i18n.changeLanguage(lang)
 
 	useEffect(() => {
-		const x = lang === "fr"
-			? XMLdataFr
-			: lang === "en"
-				? XMLdataEn
-				: null
 
-		if (x) {
-			setXMLData( parseXmlFromString(x) );
+		const t = parseXmlFromString( lang === "fr" ? XMLdataFr : XMLdataEn )
+
+		if ( t ){
+			setXMLData( t );
 		}
+
 	}, [lang])
 
 	return (
