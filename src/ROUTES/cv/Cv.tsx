@@ -24,7 +24,9 @@ function parseXmlFromString ( xmlString: string ){
 export default function Cv() {
 
 	const lang = useContext(LangContext);
-	const [xmlData, setXMLData] = useState<HTMLElement>(lang === "fr" ? XMLdataFr : XMLdataEn)
+	const [xmlData, setXMLData] = useState<HTMLElement | null>(
+		parseXmlFromString( lang === "fr" ? XMLdataFr : XMLdataEn )
+	)
 
 	i18n.changeLanguage(lang)
 
