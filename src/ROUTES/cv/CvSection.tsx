@@ -5,12 +5,22 @@ import { useAccordionButton } from 'react-bootstrap/AccordionButton';
 import hexagone from '../../IMG/hexagone.svg';
 import TextBody from "./TextBody";
 
-function CvSection(props) {
+type CvSectionProps = {
+	section: Element;
+	id: string;
+	title: string;
+	titleFirstLetter: string;
+	titleReminder: string;
+	history: Element;
+	paras: Element;
+}
+
+function CvSection(props: CvSectionProps) {
 	const section = props.section;
 	const id = section.getAttribute("xml:id");
-	const title = section.querySelector("title").innerHTML;
-	const titleFirstLetter = title.charAt(0);
-	const titleReminder = title.substring(1);
+	const title = section.querySelector("title")?.textContent;
+	const titleFirstLetter = title?.charAt(0);
+	const titleReminder = title?.substring(1);
 	const history = section.querySelector("itemizedlist[role='history']");
 	const paras = section.querySelectorAll("simpara");
 
