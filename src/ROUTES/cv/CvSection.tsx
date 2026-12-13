@@ -1,22 +1,14 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import HistoryList from "./HistoryList";
 import { Accordion, Card } from "react-bootstrap";
 import { useAccordionButton } from 'react-bootstrap/AccordionButton';
 import hexagone from '../../IMG/hexagone.svg';
 import TextBody from "./TextBody";
 
-type CvSectionProps = {
-	section: Element;
-	id: string;
-	title: string;
-	titleFirstLetter: string;
-	titleReminder: string;
-	history: Element;
-	paras: Element;
-}
+function CvSection(props: {	section: Element }) {
 
-function CvSection(props: CvSectionProps) {
 	const section = props.section;
+
 	const id = section.getAttribute("xml:id");
 	const title = section.querySelector("title")?.textContent;
 	const titleFirstLetter = title?.charAt(0);
@@ -25,10 +17,10 @@ function CvSection(props: CvSectionProps) {
 	const paras = section.querySelectorAll("simpara");
 
 	return (
-		<Accordion.Item eventKey={id} key={id} className="cvSection">
+		<Accordion.Item eventKey={id || '1'} key={id} className="cvSection">
 			<Card className="CVcard">
 				<Card.Header className="CVcard-header">
-					<CustomToggle eventKey={id} >
+					<CustomToggle eventKey={id || '1'} >
 						<img src={hexagone} alt="hexagone" className="hexagone" />
 						<span className="section-title__First-letter">{titleFirstLetter}</span>
 						<span className="section-title__reminding-letters" >{titleReminder}</span>
@@ -45,8 +37,8 @@ function CvSection(props: CvSectionProps) {
 }
 
 
-function CustomToggle({ children, eventKey }) {
-	const decoratedOnClick = useAccordionButton(eventKey, () => { ; }
+function CustomToggle({ children, eventKey }: {children: ReactNode; eventKey: string}) {
+	const decoratedOnClick = useAccordionButton( eventKey, () => { ; }
 	);
 
 	return (
@@ -60,4 +52,4 @@ function CustomToggle({ children, eventKey }) {
 	);
 }
 
-export default CvSection
+export default CvSection;
