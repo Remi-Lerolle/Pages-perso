@@ -40,8 +40,8 @@ span.section-title__reminding-letters {
 .history-stroke {
 	position: absolute;
 	z-index: 1;
-	left: 1.75rem;
-	top: -10px;
+	left: 11px;
+	top: -23px;
 	height: calc(100% + 10px);
 	border-left: 1px solid var(--red-cv);
 	width: 1rem;

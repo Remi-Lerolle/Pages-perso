@@ -8,20 +8,18 @@ function HistoryList(props) {
 	const items = history.querySelectorAll("listitem");
 
 	return (
-		<Accordion.Collapse eventKey={sectionId}>
-			<Card.Body key={sectionId - "history"} className="history-list CVcard-body" >
-				<div className="history-stroke" ></div>
-				{
-					Array.from(items).map((item, index) => {
-						return <HistoryItem
-							key={`${props.sectionId}-${index}-historyitem`}
-							item={item}
-						/>
-					}
-					)
+		<div className="history-list" >
+			<div className="history-stroke" />
+			{
+				Array.from(items).map((item, index) => {
+					return <HistoryItem
+						key={`${props.sectionId}-${index}-historyitem`}
+						item={item}
+					/>
 				}
-			</Card.Body>
-		</Accordion.Collapse>
+				)
+			}
+		</div>
 	)
 }
 

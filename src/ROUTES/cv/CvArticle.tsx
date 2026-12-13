@@ -8,7 +8,11 @@ function CvArticle( {xmlData}: { xmlData: Element} ){
     <Accordion defaultActiveKey="0">
       {
         Array.from( xmlData.querySelectorAll( "section" ) )
-					.map( section => <CvSection section={section} key={section.getAttribute("xml:id")}/> )
+					.map( (section, index) => <CvSection 
+						section={section} 
+						key={section.getAttribute("xml:id")}
+						index={index}
+					/> )
       }
     </Accordion>
   )

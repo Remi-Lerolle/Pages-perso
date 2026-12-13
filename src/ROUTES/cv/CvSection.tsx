@@ -3,39 +3,57 @@ import HistoryList from "./HistoryList";
 import { Accordion, Card } from "react-bootstrap";
 import { useAccordionButton } from 'react-bootstrap/AccordionButton';
 import hexagone from '../../IMG/hexagone.svg';
-import TextBody from "./TextBody";
+import Para from "./Para";
 
-function CvSection(props: {	section: Element }) {
+
+function CvSection(props: {	section: Element, index: number }) {
 
 	const section = props.section;
+	const index = props.index;
 
 	const id = section.getAttribute("xml:id");
 	const title = section.querySelector("title")?.textContent;
 	const titleFirstLetter = title?.charAt(0);
 	const titleReminder = title?.substring(1);
-	const history = section.querySelector("itemizedlist[role='history']");
-	const paras = section.querySelectorAll("simpara");
+
+	const childNodes = section.childNodes
 
 	return (
-		<Accordion.Item eventKey={id || '1'} key={id} className="cvSection">
-			<Card className="CVcard">
-				<Card.Header className="CVcard-header">
-					<CustomToggle eventKey={id || '1'} >
-						<img src={hexagone} alt="hexagone" className="hexagone" />
-						<span className="section-title__First-letter">{titleFirstLetter}</span>
-						<span className="section-title__reminding-letters" >{titleReminder}</span>
-					</CustomToggle>
-				</Card.Header>
-			</Card>
-			{
-				history
-					? <HistoryList history={history} sectionId={id} />
-					: <TextBody listOfParas={paras} title={title} id={id} />
-			}
-		</Accordion.Item>
+		<Card className="cvSection CVcard">
+			<Card.Header className="CVcard-header">
+				<CustomToggle eventKey={index.toString()} >
+					<img src={hexagone} alt="hexagone" className="hexagone" />
+					<span className="section-title__First-letter">{titleFirstLetter}</span>
+					<span className="section-title__reminding-letters" >{titleReminder}</span>
+				</CustomToggle>
+			</Card.Header>
+
+			<Accordion.Collapse eventKey={index.toString()} >
+				<Card.Body className="CVcard-body">
+				{
+					Array.from(childNodes).map( (node, nodeIndex) => {
+						if( node.nodeType === 1 ){
+							if ( node.nodeName === 'simpara' ){
+								return <Para content={node.textContent} key={`${title}-${index}-${nodeIndex}`} /> 
+							}
+
+							if( node.nodeName === 'itemizedlist' ){
+
+								const role = (node as Element).getAttribute('role');
+
+								if( role && role === 'history' ){
+									return <HistoryList history={node} sectionId={id} />
+								}
+
+							}
+						}
+					})
+				}
+				</Card.Body>
+			</Accordion.Collapse>
+		</Card>
 	)
 }
-
 
 function CustomToggle({ children, eventKey }: {children: ReactNode; eventKey: string}) {
 	const decoratedOnClick = useAccordionButton( eventKey, () => { ; }
