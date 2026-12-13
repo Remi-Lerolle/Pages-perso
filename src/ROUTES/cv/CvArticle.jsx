@@ -1,6 +1,6 @@
 import React from "react";
 import CvSection from "./CvSection";
-import CVArticleStyles from "../../CVCSS/CVArticle-Styles.css"
+import "../../CVCSS/CVArticle-Styles.css"
 import { Accordion } from "react-bootstrap";
 
 function CvArticle(props){
