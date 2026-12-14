@@ -15,10 +15,10 @@ function HistoryItem(props) {
 	return (
 		<Container>
 			<Row className='history-item'>
-				<Col className='g-0' md={2}>
+				<Col className='g-0' md={1}>
 					<DatePara datePara={datePara} />
 				</Col>
-				<Col xs={10} md={10} className='g-0'>
+				<Col xs={11} md={11} className='g-0'>
 					{
 						Array.from(listOfParas).map((para, index) => {
 							switch (para.getAttribute("role")) {

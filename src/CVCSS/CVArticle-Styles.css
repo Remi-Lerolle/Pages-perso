@@ -17,19 +17,23 @@ body {
 
 .hexagone {
 	position: absolute;
-	left: 0.5rem;
-	width: 2.5rem;
+  left: 0.5rem;
+  width: 4rem;
+  top: 0.4rem;
 }
 
 .section-title__First-letter {
-	font-size: 1.5rem;
+	font-size: 2rem;
 	color: var(--red-cv);
+	margin-left: 0.7rem;
 }
 
 span.section-title__reminding-letters {
+	font-size: 1.5rem;
 	background-color: white;
 	position: relative;
 	z-index: 2;
+	border-bottom: 3px solid white;
 }
 
 /* History */
@@ -40,8 +44,8 @@ span.section-title__reminding-letters {
 .history-stroke {
 	position: absolute;
 	z-index: 1;
-	left: 11px;
-	top: -23px;
+	left: 23px;
+  top: -17px;
 	height: calc(100% + 10px);
 	border-left: 1px solid var(--red-cv);
 	width: 1rem;
@@ -55,9 +59,9 @@ span.section-title__reminding-letters {
 }
 
 .date {
-	font-size: 0.5rem;
+	font-size: 0.75rem;
 	color: var(--bs-gray);
-	padding-left: 0;
+	padding-left: 0.75rem;
 	background-color: white;
 }
 
@@ -132,4 +136,12 @@ span.section-title__reminding-letters {
 
 figcaption{
 	font-weight: 700;
+}
+
+li p{
+	margin-bottom: 0;
+}
+
+ul li::marker{
+	color: var(--red-cv);
 }
