@@ -4,7 +4,7 @@ import { Accordion, Card } from "react-bootstrap";
 import { useAccordionButton } from 'react-bootstrap/AccordionButton';
 import hexagone from '../../IMG/hexagone.svg';
 import Para from "./Para";
-
+import ItemizedList from "./ItemizedList";
 
 function CvSection(props: {	section: Element, index: number }) {
 
@@ -31,19 +31,21 @@ function CvSection(props: {	section: Element, index: number }) {
 			<Accordion.Collapse eventKey={index.toString()} >
 				<Card.Body className="CVcard-body">
 				{
-					Array.from(childNodes).map( (node, nodeIndex) => {
+					Array.from(childNodes).map( (node, nodeIndex) => {	
+
 						if( node.nodeType === 1 ){
+
 							if ( node.nodeName === 'simpara' ){
-								return <Para content={node.textContent} key={`${title}-${index}-${nodeIndex}`} /> 
+								return <Para para={(node as Element)} key={`${title}-${index}-${nodeIndex}`} /> 
 							}
 
 							if( node.nodeName === 'itemizedlist' ){
-
 								const role = (node as Element).getAttribute('role');
-
 								if( role && role === 'history' ){
-									return <HistoryList history={node} sectionId={id} />
+									return <HistoryList history={node} sectionId={id} key={`${title}-${index}-${nodeIndex}`}/>
 								}
+
+								return <ItemizedList list={node as Element}  key={`${title}-${index}-${nodeIndex}`}/>
 
 							}
 						}
