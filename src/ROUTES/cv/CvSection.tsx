@@ -1,4 +1,4 @@
-import React, { type ReactNode } from "react";
+import { type ReactNode } from "react";
 import HistoryList from "./HistoryList";
 import { Accordion, Card } from "react-bootstrap";
 import { useAccordionButton } from 'react-bootstrap/AccordionButton';
