@@ -1,4 +1,5 @@
 import Uri from "./Uri";
+import { isElement } from "../../utlis/helpers";
 
 export default ( {establishment}: {establishment: Element} ) => {
 
@@ -11,10 +12,8 @@ export default ( {establishment}: {establishment: Element} ) => {
 					if( node.nodeType === 3 ){
 						return node.textContent;
 					}
-					if( node.nodeType === 1 ){
-						if( node.nodeName === "uri"){
-							return <Uri uri={node as Element}/>
-						}
+					if( isElement( node )&& node.nodeName === "uri"){
+						return <Uri uri={ node }/>
 					}
 			})
 		} 
