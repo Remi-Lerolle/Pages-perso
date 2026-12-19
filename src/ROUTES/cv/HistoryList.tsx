@@ -1,21 +1,22 @@
-import React from "react";
 import HistoryItem from "./HistoryItem";
-import { Accordion, Card } from "react-bootstrap";
+import { isElement } from "../../utlis/helpers";
 
-function HistoryList(props) {
-	const history = props.history;
-	const sectionId = props.sectionId;
-	const items = history.querySelectorAll("listitem");
+function HistoryList({history, sectionId}: {history: Element; sectionId: string}) {
+
+	const items = history.childNodes;
+	console.log( "--historylist" )
 
 	return (
 		<div className="history-list" >
 			<div className="history-stroke" />
 			{
 				Array.from(items).map((item, index) => {
-					return <HistoryItem
-						key={`${props.sectionId}-${index}-historyitem`}
-						item={item}
-					/>
+					if ( isElement(item) ){
+						return <HistoryItem
+							key={`${sectionId}-${index}-historyitem`}
+							item={item}
+						/>
+					}
 				}
 				)
 			}

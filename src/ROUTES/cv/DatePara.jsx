@@ -8,7 +8,6 @@ function DatePara(props) {
   const startDate = datePara.querySelector("date[role='start']")?.innerHTML;
   const endDate = datePara.querySelector("date[role='end']")?.innerHTML;
 
-
   return (
     <>
       <Container>

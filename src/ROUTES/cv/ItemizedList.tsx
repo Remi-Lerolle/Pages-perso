@@ -1,18 +1,15 @@
 import ListItem from "./ListItem"
 import ListTitle from "./ListTitle"
-import Para from "./Para"
+import { isElement } from "../../utlis/helpers"
 
 export default ( {list}: {list: Element} ) => {
 
 	const title = Array.from( list.childNodes )
-		.find( 
-			element => element.nodeType === 1 && element.nodeName === 'title' 
-	)
+		.find( element => element.nodeName === 'title' );
 
-	return title
-		? <ItemizedListWithTitle list={list} title={title as Element}/>
+	return isElement( title )
+		? <ItemizedListWithTitle list={list} title={title}/>
 		: <ItemizedListWithoutTitle list={list} />
-
 }
 
 function ItemizedListWithTitle( {list, title}: {list: Element, title: Element} ){
@@ -22,12 +19,12 @@ function ItemizedListWithTitle( {list, title}: {list: Element, title: Element} )
 			{
 				Array.from( list.childNodes ).map(
 					(element, index) => {
-						if( element.nodeType === 1 ){
+						if( isElement(element) ){
 							if (  element.nodeName === 'title' ) {
 								return '';
 						}
 						if (  element.nodeName === 'listitem' ) {
-							return <ListItem listitem={element as Element} key={index}/>
+							return <ListItem listitem={element} key={index}/>
 						}
 					}
 				})
@@ -41,12 +38,10 @@ function ItemizedListWithoutTitle( {list}: {list: Element} ){
 	return <ul>
 	{
 		Array.from( list.childNodes ).map( (element, index) => {			
-			if ( element.nodeType === 1 ){
-				if( element.nodeName === 'listitem' ){
-					return <ListItem listitem={(element as Element)} key={index} />
-				} 
+			if ( isElement(element) && element.nodeName === 'listitem' ){
+				return <ListItem listitem={element} key={index} />
 			}
-		} )
+		})
 	}
 	</ul>
 

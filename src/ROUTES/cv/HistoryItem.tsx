@@ -1,6 +1,7 @@
+/* Bootstrap */
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import React from 'react';
+/* */
 import DatePara from './DatePara';
 import EntitledPara from './EntitledPara';
 import EstablishmentPara from './EstablishmentPara';
@@ -8,15 +9,15 @@ import DescriptionPara from './DescriptionPara';
 import LinkPara from './LinkPara';
 import Container from 'react-bootstrap/Container';
 
-function HistoryItem(props) {
-	const listOfParas = props.item.querySelectorAll("simpara:not([role='date'])");
-	const datePara = props.item.querySelector("simpara[role='date']");
+function HistoryItem({item}: {item: Element}) {
+	const listOfParas = item.querySelectorAll("simpara:not([role='date'])");
+	const datePara = item.querySelector("simpara[role='date']");
 
 	return (
 		<Container>
 			<Row className='history-item'>
 				<Col className='g-0' md={1}>
-					<DatePara datePara={datePara} />
+					{ datePara && <DatePara datePara={datePara} /> }
 				</Col>
 				<Col xs={11} md={11} className='g-0'>
 					{

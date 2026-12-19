@@ -5,6 +5,7 @@ import { useAccordionButton } from 'react-bootstrap/AccordionButton';
 import hexagone from '../../IMG/hexagone.svg';
 import Para from "./Para";
 import ItemizedList from "./ItemizedList";
+import { isElement } from "../../utlis/helpers";
 
 function CvSection(props: {	section: Element, index: number }) {
 
@@ -33,19 +34,27 @@ function CvSection(props: {	section: Element, index: number }) {
 				{
 					Array.from(childNodes).map( (node, nodeIndex) => {	
 
-						if( node.nodeType === 1 ){
+						if( isElement( node ) ){
 
 							if ( node.nodeName === 'simpara' ){
-								return <Para para={(node as Element)} key={`${title}-${index}-${nodeIndex}`} /> 
+								return <Para para={ node } key={`${title}-${index}-${nodeIndex}`} /> 
 							}
 
+							{/* 
+								TO DO:
+								Merge ItemizedList and HistoryList
+							*/}
 							if( node.nodeName === 'itemizedlist' ){
-								const role = (node as Element).getAttribute('role');
+								const role = node.getAttribute( 'role' );
 								if( role && role === 'history' ){
-									return <HistoryList history={node} sectionId={id} key={`${title}-${index}-${nodeIndex}`}/>
+									return <HistoryList 
+										history={node} 
+										sectionId={id || ''} 
+										key={`${title}-${index}-${nodeIndex}`}
+										/>
 								}
 
-								return <ItemizedList list={node as Element}  key={`${title}-${index}-${nodeIndex}`}/>
+								return <ItemizedList list={node}  key={`${title}-${index}-${nodeIndex}`}/>
 
 							}
 						}
