@@ -4,7 +4,6 @@ import { isElement } from "../../utlis/helpers";
 function HistoryList({history, sectionId}: {history: Element; sectionId: string}) {
 
 	const items = history.childNodes;
-	console.log( "--historylist" )
 
 	return (
 		<div className="history-list" >

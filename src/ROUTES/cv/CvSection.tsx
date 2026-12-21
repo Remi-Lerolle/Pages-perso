@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
-import HistoryList from "./HistoryList";
+/* Bootstrap */
 import { Accordion, Card } from "react-bootstrap";
 import { useAccordionButton } from 'react-bootstrap/AccordionButton';
+import HistoryList from "./HistoryList";
 import hexagone from '../../IMG/hexagone.svg';
 import Para from "./Para";
 import ItemizedList from "./ItemizedList";
@@ -19,7 +20,7 @@ function CvSection(props: {	section: Element, index: number }) {
 
 	const childNodes = section.childNodes
 
-	return (
+	return  <Accordion defaultActiveKey="0">
 		<Card className="cvSection CVcard">
 			<Card.Header className="CVcard-header">
 				<CustomToggle eventKey={index.toString()} >
@@ -63,7 +64,7 @@ function CvSection(props: {	section: Element, index: number }) {
 				</Card.Body>
 			</Accordion.Collapse>
 		</Card>
-	)
+	</Accordion>
 }
 
 function CustomToggle({ children, eventKey }: {children: ReactNode; eventKey: string}) {

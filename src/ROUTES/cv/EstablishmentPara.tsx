@@ -8,12 +8,12 @@ export default ( {establishment}: {establishment: Element} ) => {
 	*/
 	return <p className="history__establishment">
 		{	Array.from( establishment.childNodes )
-				.map( node => {
+				.map( (node, nodeI) => {
 					if( node.nodeType === 3 ){
 						return node.textContent;
 					}
 					if( isElement( node )&& node.nodeName === "uri"){
-						return <Uri uri={ node }/>
+						return <Uri uri={ node } key={ `uri-${nodeI}` }/>
 					}
 			})
 		} 

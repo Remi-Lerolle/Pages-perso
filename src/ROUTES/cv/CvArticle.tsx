@@ -1,21 +1,23 @@
 import CvSection from "./CvSection";
 import "../../CVCSS/CVArticle-Styles.css"
-import { Accordion } from "react-bootstrap";
+import ArticleTitle from "./ArticleTitle";
 
 function CvArticle( {xmlData}: { xmlData: Element} ){
   
-  return(
-    <Accordion defaultActiveKey="0">
-      {
-        Array.from( xmlData.querySelectorAll( "section" ) )
-					.map( (section, index) => <CvSection 
-						section={section} 
-						key={section.getAttribute("xml:id")}
-						index={index}
-					/> )
-      }
-    </Accordion>
-  )
+	const articleTitle = xmlData.querySelector( 'article info title' )
+  return <>
+		{
+			articleTitle && <ArticleTitle title={articleTitle} />
+		}
+		{
+			Array.from( xmlData.querySelectorAll( "section" ) )
+				.map( (section, index) => <CvSection 
+					section={section} 
+					key={section.getAttribute("xml:id")}
+					index={index}
+				/> )
+		}
+	</>
 }
 
 export default CvArticle;

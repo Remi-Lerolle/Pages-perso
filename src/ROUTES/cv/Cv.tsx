@@ -41,14 +41,11 @@ export default function Cv() {
 	}, [lang])
 
 	return (
-		<Container className="cvArticle"><h1>{i18n.t("CV.RL")}</h1>
-
-				{ xmlData ? <CvArticle xmlData={xmlData} /> : null}
-
-			<a 
-					href={lang === "fr" ? CVPDFfr : CVPDFen} 
-					target='_blank' 
-					rel="noreferrer"
+		<Container className="cvArticle">
+			{ xmlData && <CvArticle xmlData={xmlData} /> }
+			<a href={lang === "fr" ? CVPDFfr : CVPDFen} 
+			 	 target='_blank' 
+				 rel="noreferrer"
 			>
 				<Button>PDF</Button>
 			</a>
