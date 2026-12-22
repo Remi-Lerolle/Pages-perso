@@ -17,13 +17,9 @@ function Home() {
 			<Container>
 
 				<h1 className="home-h1">
-
 					<span className="home-h1__span--big1">Pages perso</span><br/>
-
 					<span className="home-h1__span--small">de </span>
-
 					<span className="home-h1__span--big2">Rémi Lerolle</span>
-
 				</h1>
 
 				{/* 
@@ -46,11 +42,8 @@ function Home() {
 		</Container>
 
 		<Container>
-
 			<h2>{i18n.t('Portfolio')}</h2>
-
 			<h2>{i18n.t('Resume')}</h2>
-
 		</Container>
 	</>
 }

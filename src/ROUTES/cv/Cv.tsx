@@ -47,7 +47,7 @@ export default function Cv() {
 			 	 target='_blank' 
 				 rel="noreferrer"
 			>
-				<Button>PDF</Button>
+				<Button variant='outline-primary'>PDF</Button>
 			</a>
 		</Container>
 	)

@@ -93,10 +93,10 @@ function App() {
 
 						<ButtonGroup className='mb-2 me-5 me-2'>
 							<Button
-								variant={lang === "fr" ? "primary" : "secondary"}
+								variant={lang === "fr" ? "outline-primary" : ''}
 								onClick={() => handleClickLang("fr")}>fr</Button>
 							<Button
-								variant={lang === "en" ? "primary" : "secondary"}
+								variant={lang === "en" ? "outline-primary" : ''}
 								onClick={() => handleClickLang("en")} >en</Button>
 						</ButtonGroup>
 					</Navbar.Collapse>

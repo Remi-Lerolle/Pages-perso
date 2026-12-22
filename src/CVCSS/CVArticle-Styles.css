@@ -145,3 +145,14 @@ li p{
 ul li::marker{
 	color: var(--red-cv);
 }
+
+button.btn,
+button.btn.btn-outline-primary{
+	border: none;
+	background: none;
+}
+
+button.btn:hover,
+button.btn.btn-outline-primary:hover{
+	color: var(--red-cv)
+}
