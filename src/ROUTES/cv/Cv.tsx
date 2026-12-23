@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 
+import Bg from '../../components/Bg';
 import XMLdataFr from "../../XMLDATA/cv-rl-fr.xml?raw";
 import XMLdataEn from "../../XMLDATA/cv-rl-en.xml?raw";
 import { Container, Button } from 'react-bootstrap';
@@ -41,14 +42,17 @@ export default function Cv() {
 	}, [lang])
 
 	return (
-		<Container className="cvArticle">
-			{ xmlData && <CvArticle xmlData={xmlData} /> }
-			<a href={lang === "fr" ? CVPDFfr : CVPDFen} 
-			 	 target='_blank' 
-				 rel="noreferrer"
-			>
-				<Button variant='outline-primary'>PDF</Button>
-			</a>
-		</Container>
+		<>
+			<Bg />
+			<Container className="cvArticle">
+				{ xmlData && <CvArticle xmlData={xmlData} /> }
+				<a href={lang === "fr" ? CVPDFfr : CVPDFen} 
+					target='_blank' 
+					rel="noreferrer"
+				>
+					<Button variant='outline-primary'>PDF</Button>
+				</a>
+			</Container>
+		</>
 	)
 }
