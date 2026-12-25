@@ -1,16 +1,20 @@
-import './App.css';
+/* React */
 import { createContext, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
+/* Bootstrap */
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Button, ButtonGroup, Container, Navbar, Nav, NavDropdown } from 'react-bootstrap';
-
+/* i18n */
 import i18n from './Translation/i18n';
+
+import './App.css';
 import Cv from './ROUTES/cv/Cv';
 import PortfolioHome from './ROUTES/portfolio/PortfolioHome';
 import Home from './ROUTES/Home';
 import { Formalizz } from './ROUTES/portfolio/Formalizz';
 import PortfolioCV from './ROUTES/portfolio/PortfolioCV';
 import StudioXSL from './ROUTES/portfolio/StudioXSL';
+import Bg from './components/Bg';
 
 export type LangContextType = 'fr' | 'en';
 
@@ -34,6 +38,8 @@ function App() {
 
 	return (
 		<LangContext.Provider value={lang}>
+
+			<Bg />
 
 			<Navbar expand="lg" expanded={expanded}>
 

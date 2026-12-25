@@ -32,7 +32,6 @@ function Home() {
 			</Container>
 
 			{/* Translate alt image grenouille */}
-
 			<img
 				style={{ width: '100%'}}
 				src={grenouille}
